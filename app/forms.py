@@ -32,6 +32,16 @@ class FarmerRegistrationForm(FlaskForm):
     name = StringField("Full name", filters=[strip_spaces], validators=[DataRequired(), Length(max=100)])
     email = StringField("Email", filters=[normalise_email], validators=[DataRequired(), Email(), Length(max=150)])
     phone = StringField("Phone (optional)", filters=[strip_spaces], validators=[Optional(), Length(max=20)])
+    # The farm: its name is needed, its location is optional here because the
+    # farmer can also set it later on the Settings page. The name is saved in
+    # the same column the Settings page uses (farmers.location_name), so the
+    # weather shows it too.
+    location_name = StringField("Farm name", filters=[strip_spaces], validators=[DataRequired(), Length(max=100)],
+                                description="Input the name of your Farm")
+    latitude = FloatField("Latitude (optional)", validators=[
+        Optional(), NumberRange(-90, 90, "Latitude is between -90 and 90.")])
+    longitude = FloatField("Longitude (optional)", validators=[
+        Optional(), NumberRange(-180, 180, "Longitude is between -180 and 180.")])
     password = PasswordField(
         "Password", validators=[DataRequired(), Length(min=8, message="Use at least 8 characters.")]
     )
@@ -44,6 +54,17 @@ class FarmerRegistrationForm(FlaskForm):
     def validate_email(self, field):
         if User.query.filter_by(email=field.data).first():
             raise ValidationError("An account with this email already exists.")
+
+    def validate(self, extra_validators=None):
+        ok = super().validate(extra_validators)
+        # A point on the map needs both numbers: give both, or leave both empty.
+        # (Checked here and not in a validate_longitude method, because Optional()
+        # stops the checks of an empty box before such a method would run.)
+        if (self.latitude.data is None) != (self.longitude.data is None) \
+                and not (self.latitude.errors or self.longitude.errors):
+            self.longitude.errors.append("Give both the latitude and the longitude, or leave both empty.")
+            ok = False
+        return ok
 
 
 class LoginForm(FlaskForm):

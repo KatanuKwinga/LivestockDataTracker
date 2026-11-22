@@ -19,9 +19,38 @@
     {{ field(form.name, autocomplete="name") }}
     {{ field(form.email, type="email", autocomplete="email") }}
     {{ field(form.phone, type="tel", autocomplete="tel") }}
+    {{ field(form.location_name, help=form.location_name.description) }}
+    {{ field(form.latitude, inputmode="decimal") }}
+    {{ field(form.longitude, inputmode="decimal") }}
+    <p class="locate">
+      <button type="button" class="btn btn-ghost-dark btn-small" id="useLocation">Use my current location</button>
+      <span class="hint" id="locateStatus" role="status">Optional: stand on the farm and press it, or add the location later in Settings. It gives you the weather and the disease alerts.</span>
+    </p>
     {{ field(form.password, autocomplete="new-password", help="At least 8 characters.") }}
     {{ field(form.confirm_password, autocomplete="new-password") }}
     <div>{{ submit("Create account", "btn-sand") }}</div>
   </form>
   <p class="foot">Already registered? <a class="link-line" href="{{ url_for('main.index') }}">Sign in</a></p>
+{% endblock %}
+{% block scripts %}
+{{ super() }}
+<script>
+  // Fills in the latitude and longitude from the phone's or laptop's
+  // location. The browser asks permission first; nothing is saved until
+  // the form is submitted.
+  (function () {
+    var button = document.getElementById("useLocation"), status = document.getElementById("locateStatus");
+    if (!navigator.geolocation) { button.hidden = true; return; }
+    button.addEventListener("click", function () {
+      status.textContent = "Finding your location...";
+      navigator.geolocation.getCurrentPosition(function (position) {
+        document.getElementById("latitude").value = position.coords.latitude.toFixed(4);
+        document.getElementById("longitude").value = position.coords.longitude.toFixed(4);
+        status.textContent = "Found. Check the farm name, then press Create account.";
+      }, function () {
+        status.textContent = "Couldn't get your location. Allow location access, type the numbers in, or add it later in Settings.";
+      }, {enableHighAccuracy: true, timeout: 15000});
+    });
+  })();
+</script>
 {% endblock %}

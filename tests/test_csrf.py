@@ -29,7 +29,7 @@ def csrf_token_from(page):
     return re.search(r'name="csrf_token" type="hidden" value="([^"]+)"', page.decode()).group(1)
 
 
-FARMER = {"name": "Jane", "email": "jane@example.com", "phone": "",
+FARMER = {"name": "Jane", "email": "jane@example.com", "phone": "", "location_name": "Kwetu Farm",
           "password": "password123", "confirm_password": "password123"}
 
 

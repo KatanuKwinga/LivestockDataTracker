@@ -476,6 +476,7 @@ a.seg:focus-visible span { outline: 2px solid var(--tan); outline-offset: 3px; }
 .weather-source { font-size: 12.5px; margin-top: 10px; }
 .locate { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 4px 0 18px; }
 .rain-facts { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 6px 0 0; }
+.locate { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 4px 0 18px; }
 
 /* Health form: the medicines table (one row per medicine given) */
 .medicines-field { border: 0; margin: 0; padding: 0; min-width: 0; gap: 10px; }

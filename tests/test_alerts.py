@@ -93,9 +93,8 @@ def test_only_this_farms_animals_count(app, client):
         alerts = farm_alerts(farm_id_of("other@example.com"))
     assert [(g["group"], g["size"]) for g in alerts["groups"]] == [("Adult cattle", 1)]
 
-
 def farmer_logged_in_as_other(client):
-    client.post("/auth/register", data={"name": "Otieno Farmer", "email": "other@example.com", "phone": "",
+    client.post("/auth/register", data={"name": "Otieno Farmer", "email": "other@example.com", "phone": "", "location_name": "Other Farm",
                                         "password": "password123", "confirm_password": "password123"})
 
 

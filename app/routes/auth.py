@@ -42,7 +42,12 @@ def register():
         # The role row for a self-registering user is always a Farmer.
         # "lambda user: Farmer(...)" is a tiny unnamed function: given the
         # new user, it returns their Farmer row.
-        user = create_account(form, lambda user: Farmer(user_id=user.id))
+        user = create_account(form, lambda user: Farmer(
+            user_id=user.id,
+            location_name=form.location_name.data,
+            # Rounded to 4 decimals (about 10 m), as on the Settings page.
+            latitude=None if form.latitude.data is None else round(form.latitude.data, 4),
+            longitude=None if form.longitude.data is None else round(form.longitude.data, 4)))
         if user is None:
             form.email.errors.append("An account with this email already exists.")
         else:

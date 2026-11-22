@@ -71,7 +71,7 @@ def client(app):
 
 def register_farmer(client, name="Jane Farmer", email="jane@example.com", password="password123"):
     return client.post("/auth/register", data={
-        "name": name, "email": email, "phone": "",
+        "name": name, "email": email, "phone": "", "location_name": "Kwetu Farm",
         "password": password, "confirm_password": password,
     })
 
