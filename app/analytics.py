@@ -8,7 +8,7 @@ from datetime import date, timedelta
 
 from app.models import CommercialInfo, Departure, HealthRecord, Livestock, MortalityRecord
 
-SPECIES = [("CATTLE", "Cattle"), ("GOAT", "Goats"), ("SHEEP", "Sheep")]
+SPECIES = [("CATTLE", "Cattle"), ("GOAT", "Goats"), ("SHEEP", "Sheep"), ("CHICKEN", "Chickens")]
 TOP_CAUSES = 6          # the commonest causes of death; the rest are added up as "Other"
 
 

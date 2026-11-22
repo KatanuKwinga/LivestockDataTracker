@@ -47,6 +47,21 @@ class Config:
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     SQLALCHEMY_ENGINE_OPTIONS = _engine_options(SQLALCHEMY_DATABASE_URI)
+        
+    # HTTPS. In Docker, nginx sits in front of the app, handles the HTTPS and
+    # passes plain requests on to Flask. docker-compose.yml then sets these two:
+    #   TRUST_PROXY   believe the X-Forwarded-* headers that nginx adds, so Flask
+    #                 knows the visitor really used https (needed for url_for and
+    #                 for the CSRF check). Left off when the app is run directly,
+    #                 because then anyone could fake those headers.
+    #   COOKIE_SECURE only send the login cookie over https.
+    TRUST_PROXY = os.environ.get("TRUST_PROXY", "false").lower() == "true"
+    SESSION_COOKIE_SECURE = os.environ.get("COOKIE_SECURE", "false").lower() == "true"
+    SESSION_COOKIE_HTTPONLY = True      # JavaScript on the page can't read the cookie
+    SESSION_COOKIE_SAMESITE = "Lax"     # not sent along with requests started by other sites
+    REMEMBER_COOKIE_SECURE = SESSION_COOKIE_SECURE
+    REMEMBER_COOKIE_HTTPONLY = True
+    REMEMBER_COOKIE_SAMESITE = "Lax"
 
     
     # Live weather from Open-Meteo (app/weather.py). Tests switch it off so

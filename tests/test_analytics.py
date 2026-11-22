@@ -49,6 +49,18 @@ def test_each_chart_counts_the_right_records(app, client):
     assert cattle["herd"][month["Jun 2026"]] == 2           # the bull sold on 30 June
     assert goats["herd"][month["Aug 2026"]] == 0            # the goat died; the other farm's goat never counts
 
+def test_chickens_are_counted_too(app, client):
+    register_farmer(client)
+    add_animal(app, "CH001", species="CHICKEN", date_of_birth=date(2026, 1, 5))
+    add_animal(app, "CH002", species="CHICKEN", date_of_birth=date(2026, 1, 5))
+    with app.app_context():
+        data = farm_analytics(farm_id_of(), months=12, today=TODAY)
+    chickens = next(s for s in data["species"] if s["code"] == "CHICKEN")
+    month = {m: i for i, m in enumerate(data["months"])}
+    assert chickens["name"] == "Chickens"
+    assert chickens["herd"][month["Jan 2026"]] == 2 and chickens["herd"][month["Nov 2026"]] == 2
+    assert chickens["herd"][month["Dec 2025"]] == 0         # not yet hatched
+
 
 def test_farmers_see_analytics_and_workers_do_not(client):
     farm_with_worker(client)

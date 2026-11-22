@@ -7,8 +7,8 @@
   const css = getComputedStyle(document.documentElement);
   const token = (name) => css.getPropertyValue(name).trim();
   const INK = token("--ink-soft"), LINE = token("--line"), CARD = token("--card"), OLIVE = token("--olive-700");
-  const SPECIES_COLOUR = { CATTLE: "#2a78d6", GOAT: "#eb6834", SHEEP: "#1baf7a" };   // fixed: colour follows the species
-
+  const SPECIES_COLOUR = { CATTLE: "#2a78d6", GOAT: "#eb6834", SHEEP: "#1baf7a", CHICKEN: "#8a5cc2" };   // fixed: colour follows the species
+  
   Chart.defaults.font.family = token("--sans");
   Chart.defaults.font.size = 12;
   Chart.defaults.color = INK;

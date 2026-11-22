@@ -9,7 +9,11 @@ from app.extensions import bcrypt, csrf, db, login_manager, mail, migrate
 def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
-
+    # Behind nginx: trust one proxy's X-Forwarded-For and X-Forwarded-Proto
+    # headers (see Config.TRUST_PROXY).
+    if app.config.get("TRUST_PROXY"):
+        from werkzeug.middleware.proxy_fix import ProxyFix
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
     # Stop at start-up with a clear message, instead of failing later with a
     # confusing error on the first page that needs the database.
     if not app.config.get("SECRET_KEY"):

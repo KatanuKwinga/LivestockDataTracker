@@ -28,6 +28,12 @@ class TestConfig(Config):
     MAIL_SUPPRESS_SEND = True
     # No calls to the weather service: tests that need weather pass their own.
     WEATHER_ENABLED = False
+    # docker-compose.yml turns the HTTPS settings on for the web container, and
+    # the tests run in that container. The test client talks plain http, so
+    # switch them off again here.
+    TRUST_PROXY = False
+    SESSION_COOKIE_SECURE = False
+    REMEMBER_COOKIE_SECURE = False
     # Fixed values so tests behave the same whether or not your .env has
     # Gmail settings.
     MAIL_USERNAME = "test-sender@example.com"
