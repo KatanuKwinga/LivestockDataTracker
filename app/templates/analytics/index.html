@@ -6,11 +6,14 @@
   <div>
     <span class="eyebrow">Analytics &middot; {{ data.months[0] }} to {{ data.months[-1] }}</span>
     <h1>A Farm Analysis</h1>
-    <p>Births, deaths, sales and illnesses over the last {{ months }} months, worked out from your records.</p>
+    <p>Births, deaths, sales and illnesses {% if year %}in {{ year }}{% elif choice == 'all' %}over the whole history of the farm ({{ months }} months){% else %}over the last {{ months }} months{% endif %}, worked out from your records.</p>
   </div>
   <div class="filter-bar">
-    <a class="btn btn-small {{ 'btn-olive' if months == 12 else 'btn-ghost' }}" href="{{ url_for('analytics.index') }}">12 months</a>
-    <a class="btn btn-small {{ 'btn-olive' if months == 24 else 'btn-ghost' }}" href="{{ url_for('analytics.index', months=24) }}">24 months</a>
+    {% for key, label in periods %}<a class="btn btn-small {{ 'btn-olive' if choice == key else 'btn-ghost' }}" href="{{ url_for('analytics.index', months=key) }}">{{ label }}</a>
+    {% endfor %}
+    {% if years|length > 1 %}<span class="muted" style="align-self:center">By year:</span>
+    {% for y in years %}<a class="btn btn-small {{ 'btn-olive' if year == y else 'btn-ghost' }}" href="{{ url_for('analytics.index', year=y) }}">{{ y }}</a>
+    {% endfor %}{% endif %}
   </div>
 </div>
 
